@@ -18,7 +18,7 @@ echo ""
 
 # Clean previous builds
 echo "Cleaning previous builds..."
-rm -f "${PROJECT_NAME}_debug" "${PROJECT_NAME}_prod" "${PROJECT_NAME}"
+rm -f "${PROJECT_NAME}_debug" "${PROJECT_NAME}_prod" "${PROJECT_NAME}.new"
 echo "✓ Clean complete"
 echo ""
 
@@ -35,7 +35,7 @@ fi
 # Build Production
 if [[ "$BUILD_TYPE" == "prod" || "$BUILD_TYPE" == "both" ]]; then
     echo "Building PRODUCTION version..."
-    GOOS=$TARGET_OS GOARCH=$TARGET_ARCH go build -o "${PROJECT_NAME}" -v
+    GOOS=$TARGET_OS GOARCH=$TARGET_ARCH go build -o "${PROJECT_NAME}.new" -v && mv -f "${PROJECT_NAME}.new" "${PROJECT_NAME}"
     chmod +x "${PROJECT_NAME}"
     SIZE=$(ls -lh "${PROJECT_NAME}" | awk '{print $5}')
     echo "✓ Production build complete: ${PROJECT_NAME} ($SIZE)"

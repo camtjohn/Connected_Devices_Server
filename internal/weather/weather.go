@@ -6,6 +6,7 @@ import (
 	"io"
 	"math"
 	"net/http"
+	"os"
 	"server_app/internal/storage"
 	"sync"
 	"time"
@@ -35,11 +36,11 @@ func InitWeatherStorage(dataFilePath string) error {
 }
 
 // Weather Map api (current weather)
-var api_key string = "3836f65abd758ae760af5f75471fe0b1"
+var api_key = os.Getenv("WEATHER_API_KEY")
 var weather_url string = "https://api.openweathermap.org/data/2.5/weather?zip="
 
 // Weather Bit api (forecast weather)
-var forecast_api_key string = "a7791992885c4e0bac7f5631377da381"
+var forecast_api_key = os.Getenv("FORECAST_API_KEY")
 var forecast_url string = "https://api.weatherbit.io/v2.0/forecast/daily?postal_code="
 
 // Helper function to build URLs for a given zipcode

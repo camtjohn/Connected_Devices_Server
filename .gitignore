@@ -5,3 +5,9 @@ server_app_debug
 *.exe
 
 certs/
+nohup.out
+data/
+weather_data/
+firmware.bin
+server_app.new
+config.json
